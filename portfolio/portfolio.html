@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonathan - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for the navigation icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    
+     // PORTFOLIO FILTER INTERACTION
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    if (filterBtns.length > 0) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                
+                // Remove active class from all buttons
+                filterBtns.forEach(f => f.classList.remove('active'));
+                // Add active class to the clicked button
+                btn.classList.add('active');
+
+                // Get the filter category from the clicked button
+                const filterValue = btn.getAttribute('data-filter');
+
+                // Show/Hide items based on the category
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block'; // Shows the item
+                    } else {
+                        item.style.display = 'none';  // Hides the item
+                    }
+                });
+            });
+        });
+    }
+
+    // SIDEBAR ARROW SCROLLING
+
+    const upArrow = document.querySelector('.up-arrow');
+    const downArrow = document.querySelector('.down-arrow');
+
+    if (upArrow && downArrow) {
+        upArrow.addEventListener('click', () => {
+            window.scrollBy({
+                top: -window.innerHeight, 
+                left: 0, 
+                behavior: 'smooth'
+            });
+        });
+
+        downArrow.addEventListener('click', () => {
+            window.scrollBy({
+                top: window.innerHeight, 
+                left: 0, 
+                behavior: 'smooth'
+            });
+        });
+    }
+    // ACTIVE NAVIGATION LINKS ON SCROLL (SCROLLSPY)
+    const sections = document.querySelectorAll('section');
+    const floatingNavLinks = document.querySelectorAll('.nav-icons a');
+    const sidebarNavLinks = document.querySelectorAll('.sidebar-nav ul li a');
+
+    // Options for the Intersection Observer
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.5 // Trigger when 50% of the section is visible
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const currentId = entry.target.getAttribute('id');
+                
+                // Update Floating Nav
+                floatingNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentId}`) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Update Sidebar Nav
+                sidebarNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+
+    // Observe all sections
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+});
+    </script>
+</head>
+<body>
+
+    <!-- Right Side Floating Navigation (Global) -->
+    <nav class="floating-nav">
+        <ul class="nav-icons">
+            <li><a href="#home" class="active" title="Home"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="#about" title="About"><i class="fa-solid fa-user"></i></a></li>
+            <li><a href="#resume" title="Resume"><i class="fa-solid fa-briefcase"></i></a></li>
+            <li><a href="#portfolio" title="Portfolio"><i class="fa-solid fa-layer-group"></i></a></li>
+            <li><a href="#testimonials" title="Testimonials"><i class="fa-solid fa-comment-dots"></i></a></li>
+            <li><a href="#contact" title="Contact"><i class="fa-solid fa-paper-plane"></i></a></li>
+        </ul>
+    </nav>
+
+    <!--HOME SECTION -->
+    <section id="home" class="home-container">
+        <!-- Left Side Content -->
+        <div class="home-content">
+            <h2 class="greeting">HI THERE!</h2>
+            <h1 class="name">I'M <span>YONATHAN</span></h1>
+            
+            <div class="title-badges">
+                <span class="badge badge-yellow"> JUNIOR FRONTEND DEVELOPER / GRAPHIC DESIGNER / VIDEOGRAPHER</span>
+                <span class="badge badge-black">DRIVEN BY A PASSION TO CREATE</span>
+            </div>
+            
+            <p class="description">
+               I am a creative professional who thrives on bringing ideas to life. Whether I am writing code for a pixel-perfect web layout, capturing moments through a lens, or designing striking visual assets, the act of creation is what fuels my drive. I am ready to handle your next project from concept to completion.
+            </p>
+            
+            <a href="#about" class="btn btn-dark">MORE ABOUT ME</a>
+        </div>
+
+        <!-- Right Side Image -->
+        <div class="home-image-wrapper">
+            <div class="image-circle-container">
+                <!-- REPLACE WITH: images/home-portrait.jpg -->
+                <img src="my pic.jpg" alt="Yonathan" class="home-portrait">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECONDARY SECTIONS (With Sidebar)-->
+    <div class="page-container">
+        
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <!-- REPLACE WITH: images/sidebar-portrait.jpg -->
+                <img src="my pic.jpg" alt="Sarita" class="profile-img">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-arrow up-arrow"><i class="fa-solid fa-arrow-up-long"></i></div>
+                <ul>
+                    <li><a href="#home">HOME</a></li>
+                    <li><a href="#about">ABOUT ME</a></li>
+                    <li><a href="#resume">RESUME</a></li>
+                    <li><a href="#portfolio">PORTFOLIO</a></li>
+                    <li><a href="#testimonials">TESTIMONIALS</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+                <div class="nav-arrow down-arrow"><i class="fa-solid fa-arrow-down-long"></i></div>
+            </nav>
+        </aside>
+
+        <!-- Main Scrolling Content Area -->
+        <main class="page-content">
+            
+            <!-- ABOUT SECTION -->
+            <section id="about" class="content-section">
+                <div class="page-header">
+                    <div class="header-line"></div>
+                    <h2>ABOUT ME</h2>
+                </div>
+                
+                <div class="about-intro">
+                    <h3>I'm <strong>Yonathan Yilma</strong>, Junior Frontend Developer/Graphic Designer / Videographer</h3>
+                    <p>
+                        As a multi-disciplinary creator, I blend technical software development with a deep passion for digital craftsmanship. With over five years of experience in the visual arts and an ongoing formal education in computer science, I move seamlessly between crafting user interfaces, designing brand identities, and producing dynamic video content.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="what-i-do">
+                        <h4 class="section-badge">What I Do?</h4>
+                        <div class="service-item">
+                            <div class="service-icon"><i class="fa-solid fa-print"></i></div>
+                            <div class="service-text">
+                                <h5>FRONTEND DEVELOPMENT</h5>
+                                <p>Building responsive, interactive websites and web applications using HTML, CSS, JavaScript, and Bootstrap.</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon"><i class="fa-solid fa-computer"></i></div>
+                            <div class="service-text">
+                                <h5>GRAPHICS DESIGN</h5>
+                                <p>Specializing in UI/UX mockups, impactful logos, event posters, and engaging social media graphics using Illustrator, Photoshop, InDesign, Figma, and Canva.</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon"><i class="fa-solid fa-camera"></i></div>
+                            <div class="service-text">
+                                <h5>VIDEOGRAPHY & EDITING</h5>
+                                <p>Producing, directing, and editing compelling video content—from commercials to cinematic weddings—using Premiere Pro, DaVinci Resolve, and CapCut.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fun-facts">
+                        <h4 class="section-badge">Fun Facts</h4>
+                        <div class="facts-grid">
+                            <div class="fact-circle">
+                                <span class="fact-number">5+</span>
+                                <span class="fact-label">YEARS CREATIVE<br>EXPERIENCE</span>
+                            </div>
+                            <div class="fact-circle">
+                                <span class="fact-number">60+</span>
+                                <span class="fact-label">PROJECTS<br>DONE</span>
+                            </div>
+                            <div class="fact-circle">
+                                <span class="fact-number">30+</span>
+                                <span class="fact-label">GRAPHICS<br>PROJECTS</span>
+                            </div>
+                            <div class="fact-circle">
+                                <span class="fact-number">30+</span>
+                                <span class="fact-label">VIDEOS<br>EDITED</span>
+                            </div>
+                            <div class="fact-circle">
+                                <span class="fact-number">1000+</span>
+                                <span class="fact-label">CUPS OF COFFEE<br> CONSUMED</span>
+                            </div>
+                            <div class="fact-circle">
+                                <span class="fact-number">10,000+</span>
+                                <span class="fact-label">LINE<br>OF CODE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="section-divider">
+
+            <!-- RESUME SECTION -->
+            <section id="resume" class="content-section">
+                <div class="page-header">
+                    <div class="header-line"></div>
+                    <h2>RESUME</h2>
+                </div>
+                
+                <div class="resume-grid">
+                    <div class="resume-column">
+                        <h4 class="section-badge">EDUCATION</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">PRESENT</div>
+                                <h5 class="timeline-title">B.Sc SOFTWARE ENGINEERING</h5>
+                                <h6 class="timeline-subtitle">COLLEGE</h6>
+                                <p class="timeline-text">HiLCoE School of Computer Science and Technology. Currently completing my first degree, bridging the gap between creative design and core software engineering.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">COMPLETED</div>
+                                <h5 class="timeline-title">Foundation Program</h5>
+                                <h6 class="timeline-subtitle">ONLINE</h6>
+                                <p class="timeline-text">ALX. Built a strong foundational understanding of modern tech environments and problem-solving.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">COMPLETED</div>
+                                <h5 class="timeline-title">PROFESSIONAL CERTIFICATE</h5>
+                                <h6 class="timeline-subtitle">PRIVATE SCHOOL</h6>
+                                <p class="timeline-text">Graphics and Video Editing. Formalized training in industry-standard visual design and post-production workflows.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resume-column">
+                        <h4 class="section-badge">EXPERIENCE</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">5+ YEARS</div>
+                                <h5 class="timeline-title">FREELANCE GRAPHICS DESIGNER & VIDEOGRAPHER</h5>
+                                <h6 class="timeline-subtitle">PRIVATE SECTORS</h6>
+                                <p class="timeline-text">Delivered over 30 visual projects, including brand identities, social media campaigns, and commercial video editing for diverse clients.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2+</div>
+                                <h5 class="timeline-title">JUNIOR FRONTEND DEVELOPER</h5>
+                                <h6 class="timeline-subtitle">PROJECTS</h6>
+                                <p class="timeline-text">Developed 10+ software and web projects, focusing on responsive web design, UI/UX implementation, and complex frontend clones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="section-divider">
+
+           <!-- PORTFOLIO SECTION -->
+            <section id="portfolio" class="content-section">
+                <div class="page-header">
+                    <div class="header-line"></div>
+                    <h2>PORTFOLIO</h2>
+                </div>
+                
+                <ul class="portfolio-filters">
+                    <li><a href="#" class="filter-btn active" data-filter="all">ALL</a></li>
+                    <li><a href="#" class="filter-btn" data-filter="print">PRINT DESIGN</a></li>
+                    <li><a href="#" class="filter-btn" data-filter="web">WEB DESIGN</a></li>
+                </ul>
+
+                <div class="portfolio-grid">
+                    <div class="portfolio-item item-tall" data-category="web">
+                        <img src="nigd fekad.png" alt="Project 1 - Nigd Fekad">
+                    </div>
+                    <div class="portfolio-item item-wide" data-category="web">
+                        <img src="iphone.png" alt="Project 2 - Apple Clone">
+                    </div>
+                    <div class="portfolio-item" data-category="print">
+                        <img src="wood corner logo 4-02.png" alt="Project 3 - Wood Corner">
+                    </div>
+                    <div class="portfolio-item item-wide" data-category="web">
+                        <img src="addis.png" alt="Project 4 - Addis Book">
+                    </div>
+                    <div class="portfolio-item" data-category="print">
+                        <img src="JO vesta logo Ot-01.png" alt="Project 5 - JoVisuals">
+                    </div>
+                    <div class="portfolio-item" data-category="print">
+                        <img src="advert.png" alt="Project 6 - Advert">
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="section-divider">
+
+            <!-- TESTIMONIALS SECTION -->
+            <section id="testimonials" class="content-section">
+                <div class="page-header">
+                    <div class="header-line"></div>
+                    <h2>TESTIMONIALS</h2>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="ermi.jpg" alt="Ermias" class="client-img">
+                            <div class="client-info">
+                                <h4>Ermias</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">Yonathan is one of the most amazing creatives I have ever known. His passion and his ability to think from completely different perspectives are things I truly appreciate</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="triple.png" alt="Triple" class="client-img">
+                            <div class="client-info">
+                                <h4>Triple E Hotel's Manager</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">It was an absolute pleasure collaborating with Yonathan. He brings amazing skill and creativity to his projects, and the results speak for themselves.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="zap.jpg" alt="Zelalem" class="client-img">
+                            <div class="client-info">
+                                <h4>Zelalem</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">Working with Yonathan was an incredible experience. His eye for cinematic storytelling and his advanced editing skills brought our vision to life in a way that completely exceeded our expectations.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="abeni.jpg" alt="Abenezer" class="client-img">
+                            <div class="client-info">
+                                <h4>Dr.Abenezer</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">We deeply appreciate Yonathan's incredible skills and generous spirit. The amazing work he volunteered for our community makes him our absolute first choice for any creative project.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="section-divider">
+
+            <!-- CONTACT SECTION -->
+            <section id="contact" class="content-section">
+                <div class="page-header">
+                    <div class="header-line"></div>
+                    <h2>CONTACT</h2>
+                </div>
+                
+                <p class="contact-intro">Let's create something amazing together. Feel free to contact me!</p>
+                <br><br>
+                <!-- THE GRID WRAPPER -->
+                <div class="contact-icons-grid">
+                    
+                    <!-- Email -->
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-detail">
+                            <a href="yonathanyilma0124@gmail.com">Email Me</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-detail">
+                            +251 901 243 334
+                        </div>
+                    </div>
+                    
+                    <!-- LinkedIn -->
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="contact-detail">
+                            <a href="https://linkedin.com/in/yonathan-taye-bb4746372" target="_blank">LinkedIn</a>
+                        </div>
+                    </div>
+                    
+                    <!-- GitHub -->
+                    <div class="contact-icon-wrapper">
+                        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                        <div class="contact-detail">
+                            <a href="https://github.com/yonathanyilma0124-hue" target="_blank">GitHub</a>
+                        </div>
+                    </div>
+
+                </div> 
+
+                <h3 class="thanks-message">THANKS FOR YOUR TIME!</h3>
+            </section>
+</body>
+</html>
